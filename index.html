@@ -1,0 +1,798 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        font-family: 'Cairo', sans-serif;
+        color: var(--text-dark);
+        background: var(--accent);
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+        color: var(--accent);
+        padding: 60px 16px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 32px;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+    }
+
+    .price-badge {
+        display: inline-block;
+        background: var(--secondary);
+        color: var(--primary);
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .price-comparison {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .old-price {
+        text-decoration: line-through;
+        font-size: 1.2rem;
+        opacity: 0.7;
+    }
+
+    .discount-tag {
+        background: #FF6B6B;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .urgency-banner {
+        background: rgba(255, 107, 107, 0.2);
+        border-right: 3px solid var(--secondary);
+        padding: 12px 16px;
+        border-radius: 6px;
+        margin-bottom: 24px;
+        font-weight: 600;
+        color: #FF6B6B;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.8; }
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: var(--secondary);
+        color: var(--primary);
+        padding: 16px 40px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    }
+
+    /* GALLERY SECTION */
+    .gallery {
+        padding: 60px 16px;
+        background: var(--bg-light);
+    }
+
+    .gallery h2 {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 40px;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .images-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 40px;
+    }
+
+    .image-item {
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .image-item:hover {
+        transform: scale(1.05);
+    }
+
+    .image-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* FEATURES SECTION */
+    .features {
+        padding: 60px 16px;
+    }
+
+    .features h2 {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 40px;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+    }
+
+    .feature-card {
+        padding: 24px;
+        background: var(--bg-light);
+        border-radius: 8px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border-right: 4px solid transparent;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        border-right-color: var(--secondary);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .feature-card p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+    }
+
+    /* REVIEWS SECTION */
+    .reviews {
+        padding: 60px 16px;
+        background: var(--primary);
+        color: var(--accent);
+    }
+
+    .reviews h2 {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 700;
+    }
+
+    .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+    .review-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 24px;
+        border-radius: 8px;
+        border-right: 3px solid var(--secondary);
+        backdrop-filter: blur(10px);
+    }
+
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .review-name {
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    .stars {
+        color: var(--secondary);
+        font-size: 0.9rem;
+    }
+
+    .review-text {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+    }
+
+    /* PRICING SECTION */
+    .pricing {
+        padding: 60px 16px;
+        background: var(--bg-light);
+    }
+
+    .pricing h2 {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 40px;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .pricing-card {
+        background: var(--accent);
+        padding: 40px 24px;
+        border-radius: 8px;
+        text-align: center;
+        max-width: 400px;
+        margin: 0 auto;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        border-top: 4px solid var(--secondary);
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-around;
+        margin: 24px 0;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .price-row:last-child {
+        border-bottom: none;
+    }
+
+    .price-label {
+        font-weight: 600;
+        color: var(--text-light);
+    }
+
+    .price-value {
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--primary);
+    }
+
+    .savings-highlight {
+        background: rgba(76, 175, 80, 0.1);
+        color: var(--success);
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: 700;
+        margin: 16px 0;
+    }
+
+    /* GUARANTEES SECTION */
+    .guarantees {
+        padding: 60px 16px;
+    }
+
+    .guarantees h2 {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 40px;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .guarantees-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 24px;
+    }
+
+    .guarantee-item {
+        text-align: center;
+        padding: 24px;
+    }
+
+    .guarantee-icon {
+        font-size: 3rem;
+        margin-bottom: 12px;
+    }
+
+    .guarantee-item h3 {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--primary);
+    }
+
+    .guarantee-item p {
+        color: var(--text-light);
+        font-size: 0.95rem;
+    }
+
+    /* FINAL CTA SECTION */
+    .final-cta {
+        background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+        color: var(--accent);
+        padding: 60px 16px;
+        text-align: center;
+    }
+
+    .final-cta h2 {
+        font-size: 2.2rem;
+        margin-bottom: 24px;
+        font-weight: 800;
+    }
+
+    .final-cta p {
+        font-size: 1.1rem;
+        margin-bottom: 32px;
+        opacity: 0.95;
+    }
+
+    /* FOOTER */
+    footer {
+        background: var(--bg-light);
+        padding: 40px 16px;
+        text-align: center;
+        border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .footer-link {
+        color: var(--text-light);
+        text-decoration: none;
+        margin: 0 12px;
+        font-size: 0.95rem;
+    }
+
+    .footer-link:hover {
+        color: var(--secondary);
+    }
+
+    /* FLOATING BUTTONS */
+    .floating-buttons {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 999;
+    }
+
+    .floating-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--secondary);
+        color: var(--primary);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .floating-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .floating-btn.whatsapp {
+        background: #25D366;
+        color: white;
+    }
+
+    .tooltip {
+        position: absolute;
+        bottom: 70px;
+        right: 0;
+        background: var(--primary);
+        color: var(--accent);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .floating-btn:hover .tooltip {
+        opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 1.8rem;
+        }
+
+        .price-badge {
+            font-size: 1.2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+
+        .gallery h2, .features h2, .reviews h2, .pricing h2, .guarantees h2 {
+            font-size: 1.5rem;
+        }
+
+        .final-cta h2 {
+            font-size: 1.6rem;
+        }
+
+        .images-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .floating-buttons {
+            bottom: 16px;
+            right: 16px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero {
+            padding: 40px 16px;
+        }
+
+        .hero h1 {
+            font-size: 1.5rem;
+        }
+
+        .price-badge {
+            font-size: 1rem;
+            padding: 10px 20px;
+        }
+
+        .cta-button {
+            padding: 14px 32px;
+            font-size: 1rem;
+        }
+
+        .images-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .features-grid, .guarantees-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<div class="urgency-banner">
+                ⚡ العرض محدود - اطلب الآن قبل نفاد الكمية
+            </div>
+
+            <div class="price-comparison">
+                <span class="old-price">350 درهم</span>
+                <span class="discount-tag">-51 درهم (14.6%)</span>
+            </div>
+
+            <div class="price-badge">299 درهم فقط</div>
+
+            <a href="https://wa.me/212768325430?text=السلام%20عليكم%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20RAF%20Electric%20Stove%202000W%20%D8%A8%D8%B3%D8%B9%D8%B1%20299%20%D8%AF%D8%B1%D9%87%D9%85." class="cta-button" target="_blank">
+                📱 اطلب الآن عبر WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery">
+    <div class="container">
+        <h2>معرض المنتج</h2>
+        <div class="images-grid">
+            <div class="image-item">
+                <img src="https://i.ibb.co/7f1dwmM/file-00000000c6e482439f97e7ad0eedb9ca.webp" alt="RAF Electric Stove - منظر أمامي" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/1fG9PDXN/file-000000009b048243967983d6dca0ce53.webp" alt="RAF Electric Stove - زاوية جانبية" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/whNP3w5C/file-000000006f6c81f4addb1d9101065b2e.webp" alt="RAF Electric Stove - لوحات التسخين" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/WhYTYqM/file-000000006a908246becc28d3f4c2d355.webp" alt="RAF Electric Stove - لوحة التحكم" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/tpbH2YxK/file-000000003da081f4ac65122f2dc64bc8.webp" alt="RAF Electric Stove - التفاصيل" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/ksxfFHBb/file-0000000029688243ad79f5544e11a991.webp" alt="RAF Electric Stove - الاستخدام" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/1GyRsLcy/file-0000000026348243853a7dbd67cc99b2.webp" alt="RAF Electric Stove - الحجم" loading="lazy">
+            </div>
+            <div class="image-item">
+                <img src="https://i.ibb.co/mF17r4ZV/file-000000000b9c820a8c502c684bee4cd3.webp" alt="RAF Electric Stove - المميزات" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+    <div class="container">
+        <h2>✨ مميزات الجهاز</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>قوة 2000W</h3>
+                <p>قوة احترافية لتسخين سريع وفعال</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>لوحان تسخين</h3>
+                <p>تسخين متزامن وتوزيع حراري متساوي</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>تسخين سريع</h3>
+                <p>وصول لدرجة الحرارة المطلوبة في دقائق</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎛️</div>
+                <h3>تحكم مستقل</h3>
+                <p>تحكم درجة الحرارة بشكل منفصل لكل لوح</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>حماية ذكية</h3>
+                <p>نظام حماية من الحرارة الزائدة والأمان</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>سهولة التنظيف</h3>
+                <p>سطح سلس وسهل التنظيف والصيانة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎒</div>
+                <h3>محمول</h3>
+                <p>تصميم خفيف الوزن وسهل النقل</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>جودة عالمية</h3>
+                <p>معايير جودة عالمية وضمان شامل</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="reviews">
+    <div class="container">
+        <h2>⭐ آراء العملاء</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-name">فاطمة</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p class="review-text">جهاز ممتاز وسهل الاستخدام، يسخن بسرعة كبيرة. أنصح به بشدة لكل من يريد جودة وكفاءة</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-name">محمد</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p class="review-text">السعر مناسب جداً للجودة المقدمة، موصي به بشدة. أفضل من الأجهزة الأخرى الأغلى ثمناً</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="pricing">
+    <div class="container">
+        <h2>💰 تفاصيل السعر</h2>
+        <div class="pricing-card">
+            <h3 style="margin-bottom: 24px; color: var(--primary); font-weight: 700;">عرض خاص محدود</h3>
+            <div class="price-row">
+                <span class="price-label">السعر الأصلي:</span>
+                <span class="price-value" style="text-decoration: line-through;">350 MAD</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">الخصم:</span>
+                <span class="price-value" style="color: #FF6B6B;">-51 MAD</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">السعر النهائي:</span>
+                <span class="price-value" style="font-size: 1.8rem; color: var(--secondary);">299 MAD</span>
+            </div>
+            <div class="savings-highlight">
+                ✅ توفير 14.6% من السعر الأصلي
+            </div>
+            <div class="price-row" style="border: none; padding-top: 0;">
+                <span class="price-label">🚚 الشحن:</span>
+                <span class="price-value" style="color: var(--success);">مجاني</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GUARANTEES SECTION -->
+<section class="guarantees">
+    <div class="container">
+        <h2>🎁 الضمانات والخدمات</h2>
+        <div class="guarantees-grid">
+            <div class="guarantee-item">
+                <div class="guarantee-icon">🚚</div>
+                <h3>شحن مجاني</h3>
+                <p>توصيل سريع وآمن لجميع أنحاء المغرب</p>
+            </div>
+            <div class="guarantee-item">
+                <div class="guarantee-icon">✅</div>
+                <h3>ضمان الجودة</h3>
+                <p>ضمان شامل على جميع الأجزاء</p>
+            </div>
+            <div class="guarantee-item">
+                <div class="guarantee-icon">🔄</div>
+                <h3>سياسة الاستبدال</h3>
+                <p>استبدال كامل في حالة أي عيب</p>
+            </div>
+            <div class="guarantee-item">
+                <div class="guarantee-icon">💬</div>
+                <h3>دعم العملاء</h3>
+                <p>فريق دعم متاح على مدار الساعة</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA SECTION -->
+<section class="final-cta">
+    <div class="container">
+        <h2>🎯 لا تفوت هذا العرض الاستثنائي</h2>
+        <p>احصل على RAF Electric Stove 2000W بأفضل سعر وشحن مجاني</p>
+        <a href="https://wa.me/212768325430?text=السلام%20عليكم%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20RAF%20Electric%20Stove%202000W%20%D8%A8%D8%B3%D8%B9%D8%B1%20299%20%D8%AF%D8%B1%D9%87%D9%85." class="cta-button" target="_blank">
+            📱 اطلب الآن - 299 درهم فقط
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <p style="margin-bottom: 16px; color: var(--text-dark); font-weight: 600;">RAF Electric Stove 2000W</p>
+        <p style="margin-bottom: 20px; color: var(--text-light); font-size: 0.95rem;">منتج عالي الجودة مع ضمان شامل وخدمة عملاء متميزة</p>
+        <div>
+            <a href="tel:+212768325430" class="footer-link">📞 الاتصال المباشر</a>
+            <a href="https://wa.me/212768325430" class="footer-link">💬 WhatsApp</a>
+        </div>
+        <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-light); font-size: 0.9rem;">© 2024 جميع الحقوق محفوظة | RAF Products</p>
+    </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-buttons">
+    <button class="floating-btn whatsapp" onclick="window.open('https://wa.me/212768325430?text=السلام%20عليكم%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20RAF%20Electric%20Stove%202000W%20%D8%A8%D8%B3%D8%B9%D8%B1%20299%20%D8%AF%D8%B1%D9%87%D9%85.', '_blank')" title="تواصل عبر WhatsApp">
+        💬
+    </button>
+    <button class="floating-btn" onclick="openChatbot()" title="فتح المساعد الذكي">
+        🤖
+        <div class="tooltip">لديك سؤال؟ تحدث مع المساعد الذكي</div>
+    </button>
+</div>
+
+<script>
+    function openChatbot() {
+        const botUrl = 'https://app.fastbots.ai/embed/cms91xnd2026cqk287h4ez99d';
+        if (!document.getElementById('chatbot-iframe')) {
+            const iframe = document.createElement('iframe');
+            iframe.id = 'chatbot-iframe';
+            iframe.src = botUrl;
+            iframe.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                right: 20px;
+                width: 350px;
+                height: 500px;
+                border: none;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 998;
+            `;
+            document.body.appendChild(iframe);
+        }
+    }
+
+    // Lazy loading optimization
+    document.addEventListener('DOMContentLoaded', () => {
+        const images = document.querySelectorAll('img[loading="lazy"]');
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.src;
+                        observer.unobserve(img);
+                    }
+                });
+            });
+            images.forEach(img => imageObserver.observe(img));
+        }
+    });
+</script>
